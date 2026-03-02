@@ -1,0 +1,20 @@
+[
+  { "id": "srv1",  "name": "Corte social", "price": 40 },
+  { "id": "srv2",  "name": "Degradê (fade)", "price": 50 },
+  { "id": "srv3",  "name": "Corte + barba", "price": 75 },
+  { "id": "srv4",  "name": "Barba completa", "price": 45 },
+  { "id": "srv5",  "name": "Barba desenhada", "price": 55 },
+  { "id": "srv6",  "name": "Sobrancelha na navalha", "price": 20 },
+  { "id": "srv7",  "name": "Pigmentação capilar", "price": 60 },
+  { "id": "srv8",  "name": "Hidratação capilar", "price": 35 },
+  { "id": "srv9",  "name": "Limpeza de pele masculina", "price": 70 },
+  { "id": "srv10", "name": "Selagem", "price": 90 },
+  { "id": "srv11", "name": "Progressiva masculina", "price": 120 },
+  { "id": "srv12", "name": "Pezinho / acabamento", "price": 15 },
+  { "id": "srv13", "name": "Lavagem + finalização", "price": 25 },
+  { "id": "srv14", "name": "Relaxamento", "price": 110 },
+  { "id": "srv15", "name": "Camuflagem de barba/cabelo", "price": 65 },
+
+  { "id": "srv16", "name": "Esfoliação facial", "price": 45 },
+  { "id": "srv17", "name": "Massagem capilar", "price": 30 }
+]

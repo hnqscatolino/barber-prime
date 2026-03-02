@@ -1,0 +1,19 @@
+[
+  { "id": "as1", "branchId": "asa-sul", "name": "Gabriel Monteiro", "specialty": "Degradê e navalha" },
+  { "id": "as2", "branchId": "asa-sul", "name": "Lucas Almeida", "specialty": "Corte social clássico" },
+  { "id": "as3", "branchId": "asa-sul", "name": "Rafael Duarte", "specialty": "Barba desenhada" },
+  { "id": "as4", "branchId": "asa-sul", "name": "Matheus Rocha", "specialty": "Acabamento e pezinho" },
+  { "id": "as5", "branchId": "asa-sul", "name": "Bruno Carvalho", "specialty": "Hidratação e finalização" },
+
+  { "id": "an1", "branchId": "asa-norte", "name": "Henrique Ferreira", "specialty": "Fade e tesoura" },
+  { "id": "an2", "branchId": "asa-norte", "name": "Pedro Nogueira", "specialty": "Corte + barba" },
+  { "id": "an3", "branchId": "asa-norte", "name": "Diego Martins", "specialty": "Barba completa" },
+  { "id": "an4", "branchId": "asa-norte", "name": "João Vitor Lima", "specialty": "Sobrancelha na navalha" },
+  { "id": "an5", "branchId": "asa-norte", "name": "Thiago Ribeiro", "specialty": "Pigmentação capilar" },
+
+  { "id": "ls1", "branchId": "lago-sul", "name": "Felipe Azevedo", "specialty": "Progressiva masculina" },
+  { "id": "ls2", "branchId": "lago-sul", "name": "André Silveira", "specialty": "Selagem e tratamento" },
+  { "id": "ls3", "branchId": "lago-sul", "name": "Caio Menezes", "specialty": "Camuflagem e barba" },
+  { "id": "ls4", "branchId": "lago-sul", "name": "Rodrigo Santos", "specialty": "Corte social premium" },
+  { "id": "ls5", "branchId": "lago-sul", "name": "Victor Oliveira", "specialty": "Relaxamento e acabamento" }
+]

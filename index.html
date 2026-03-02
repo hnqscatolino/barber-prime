@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Barber Prime — Agendamentos & Clientes</title>
+  <meta name="description" content="Barbearia premium: agendamentos, clientes e serviços. Funciona 100% no GitHub Pages com LocalStorage." />
+
+  <meta property="og:title" content="Barber Prime" />
+  <meta property="og:description" content="Agende seu corte na Barber Prime (SPA com LocalStorage)." />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#app">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand" role="banner" aria-label="Barber Prime">
+        <div class="brand__mark" aria-hidden="true">BP</div>
+        <div class="brand__text">
+          <strong class="brand__name">Barber Prime</strong>
+          <span class="brand__tag">Premium • Preto & Prata</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <button class="nav__toggle" type="button" data-action="toggleNav" aria-expanded="false" aria-controls="navMenu">
+          <span class="nav__toggleIcon" aria-hidden="true"></span>
+          <span class="sr-only">Abrir menu</span>
+        </button>
+
+        <div class="nav__menu" id="navMenu">
+          <a class="nav__link" href="#home" data-route="home">Home</a>
+          <a class="nav__link" href="#agendar" data-route="agendar">Agendar</a>
+          <a class="nav__link" href="#cadastrar" data-route="cadastrar">Cadastrar cliente</a>
+          <a class="nav__link" href="#clientes" data-route="clientes">Clientes</a>
+          <a class="nav__link" href="#agendamentos" data-route="agendamentos">Agendamentos</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="app" role="main">
+    <!-- Toast -->
+    <div class="toast" id="toast" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- HOME -->
+    <section class="screen screen--active" id="screen-home" data-screen="home" aria-labelledby="homeTitle">
+      <div class="container">
+        <div class="hero">
+          <div class="hero__content">
+            <h1 id="homeTitle" class="hero__title">Sua experiência premium começa aqui.</h1>
+            <p class="hero__subtitle">
+              Agende com praticidade, gerencie clientes por filial e acompanhe todos os agendamentos — tudo no seu navegador.
+            </p>
+
+            <div class="stats" role="status" aria-label="Resumo rápido">
+              <div class="stat">
+                <div class="stat__label">Clientes</div>
+                <div class="stat__value" id="statClients">—</div>
+              </div>
+              <div class="stat">
+                <div class="stat__label">Agendamentos</div>
+                <div class="stat__value" id="statAppointments">—</div>
+              </div>
+              <div class="stat">
+                <div class="stat__label">Filiais</div>
+                <div class="stat__value" id="statBranches">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__panel" aria-label="Atalhos principais">
+            <div class="grid grid--2">
+              <button class="card card--cta" type="button" data-go="#agendar">
+                <div class="card__icon" aria-hidden="true">✂️</div>
+                <div class="card__title">Agendar corte</div>
+                <div class="card__desc">Wizard em etapas, total em tempo real.</div>
+              </button>
+
+              <button class="card" type="button" data-go="#cadastrar">
+                <div class="card__icon" aria-hidden="true">👤</div>
+                <div class="card__title">Cadastrar cliente na filial</div>
+                <div class="card__desc">Nome, telefone, email e filial.</div>
+              </button>
+
+              <button class="card" type="button" data-go="#clientes">
+                <div class="card__icon" aria-hidden="true">📋</div>
+                <div class="card__title">Ver clientes cadastrados</div>
+                <div class="card__desc">Filtre por filial e visualize tabela.</div>
+              </button>
+
+              <button class="card" type="button" data-go="#agendamentos">
+                <div class="card__icon" aria-hidden="true">🗓️</div>
+                <div class="card__title">Ver agendamentos</div>
+                <div class="card__desc">Filtre por filial e gerencie lista.</div>
+              </button>
+            </div>
+
+            <div class="panelActions">
+              <button class="btn btn--ghost" type="button" data-action="resetAll">
+                Resetar dados (LocalStorage)
+              </button>
+              <button class="btn btn--primary" type="button" data-action="seedNow">
+                Recarregar seed (JSON)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <section class="section">
+          <h2 class="section__title">Como funciona</h2>
+          <div class="grid grid--3">
+            <div class="info">
+              <div class="info__title">100% estático</div>
+              <div class="info__text">Roda abrindo o arquivo e no GitHub Pages — sem servidor.</div>
+            </div>
+            <div class="info">
+              <div class="info__title">LocalStorage</div>
+              <div class="info__text">Clientes e agendamentos ficam salvos no seu navegador.</div>
+            </div>
+            <div class="info">
+              <div class="info__title">Seed via JSON</div>
+              <div class="info__text">Filiais, barbeiros e serviços vêm de arquivos JSON.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- AGENDAR (Wizard) -->
+    <section class="screen" id="screen-agendar" data-screen="agendar" aria-labelledby="agendarTitle">
+      <div class="container">
+        <div class="screenHeader">
+          <div>
+            <h2 id="agendarTitle" class="screenHeader__title">Agendar corte</h2>
+            <p class="screenHeader__subtitle">Siga as etapas e finalize com segurança.</p>
+          </div>
+
+          <div class="screenHeader__actions">
+            <button class="btn btn--ghost" type="button" data-action="wizardPrev">Voltar</button>
+            <button class="btn btn--primary" type="button" data-action="wizardNext">Próximo</button>
+          </div>
+        </div>
+
+        <div class="wizard">
+          <div class="wizard__steps" aria-label="Etapas do agendamento">
+            <button class="step step--active" type="button" data-step="1">1</button>
+            <button class="step" type="button" data-step="2">2</button>
+            <button class="step" type="button" data-step="3">3</button>
+            <button class="step" type="button" data-step="4">4</button>
+            <button class="step" type="button" data-step="5">5</button>
+          </div>
+
+          <div class="wizard__content">
+            <!-- Step 1 -->
+            <div class="wstep wstep--active" data-wstep="1" aria-label="Etapa 1 Escolher filial">
+              <h3 class="wstep__title">Etapa 1 — Escolher filial</h3>
+              <p class="wstep__hint">Selecione a filial onde o atendimento acontecerá.</p>
+
+              <div class="field">
+                <label class="field__label" for="wizBranch">Filial</label>
+                <select class="field__control" id="wizBranch">
+                  <option value="">Selecione...</option>
+                </select>
+                <small class="field__help">Filiais fixas: Asa Sul, Asa Norte, Lago Sul.</small>
+              </div>
+
+              <div class="note">
+                <strong>Dica:</strong> a escolha da filial determina barbeiros e clientes disponíveis.
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="wstep" data-wstep="2" aria-label="Etapa 2 Escolher barbeiro">
+              <h3 class="wstep__title">Etapa 2 — Escolher barbeiro</h3>
+              <p class="wstep__hint">Selecione um barbeiro da filial ou “Sem preferência”.</p>
+
+              <div class="field">
+                <label class="field__label" for="wizBarber">Barbeiro</label>
+                <select class="field__control" id="wizBarber" disabled>
+                  <option value="">Escolha a filial primeiro...</option>
+                </select>
+              </div>
+
+              <div class="inlineInfo" id="barberInfo" aria-live="polite"></div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="wstep" data-wstep="3" aria-label="Etapa 3 Escolher serviços">
+              <h3 class="wstep__title">Etapa 3 — Escolher serviços</h3>
+              <p class="wstep__hint">Marque os serviços desejados. O total atualiza em tempo real.</p>
+
+              <div class="services">
+                <div class="services__list" id="wizServices"></div>
+                <aside class="services__summary" aria-label="Resumo do total">
+                  <div class="summaryCard">
+                    <div class="summaryCard__row">
+                      <span>Total</span>
+                      <strong id="wizTotal">R$ 0,00</strong>
+                    </div>
+                    <div class="summaryCard__row summaryCard__row--muted">
+                      <span>Qtd. serviços</span>
+                      <span id="wizCount">0</span>
+                    </div>
+                    <div class="summaryCard__row summaryCard__row--muted">
+                      <span>Observação</span>
+                      <span>Pagamento na unidade</span>
+                    </div>
+                  </div>
+
+                  <div class="note note--small">
+                    Selecione ao menos 1 serviço para continuar.
+                  </div>
+                </aside>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="wstep" data-wstep="4" aria-label="Etapa 4 Escolher data e horário">
+              <h3 class="wstep__title">Etapa 4 — Escolher dia e horário</h3>
+              <p class="wstep__hint">Escolha uma data futura e um horário disponível.</p>
+
+              <div class="grid grid--2">
+                <div class="field">
+                  <label class="field__label" for="wizDate">Data</label>
+                  <input class="field__control" type="date" id="wizDate" />
+                  <small class="field__help">Não permitido no passado.</small>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="wizTime">Horário</label>
+                  <select class="field__control" id="wizTime">
+                    <option value="">Selecione...</option>
+                  </select>
+                  <small class="field__help">De 09:00 até 19:00 (intervalo 30 min).</small>
+                </div>
+              </div>
+
+              <div class="note note--small" id="dateHint"></div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="wstep" data-wstep="5" aria-label="Etapa 5 Selecionar cliente">
+              <h3 class="wstep__title">Etapa 5 — Selecionar cliente</h3>
+              <p class="wstep__hint">Selecione um cliente cadastrado na filial escolhida.</p>
+
+              <div class="field">
+                <label class="field__label" for="wizClient">Cliente</label>
+                <select class="field__control" id="wizClient" disabled>
+                  <option value="">Escolha a filial primeiro...</option>
+                </select>
+                <small class="field__help">Clientes são armazenados no LocalStorage.</small>
+              </div>
+
+              <div class="emptyBox" id="noClientsBox" hidden>
+                <p class="emptyBox__title">Nenhum cliente cadastrado nessa filial.</p>
+                <p class="emptyBox__text">Cadastre um cliente agora e volte para finalizar o agendamento.</p>
+                <button class="btn btn--primary btn--block" type="button" data-action="goRegisterFromWizard">
+                  Cadastrar cliente agora
+                </button>
+              </div>
+
+              <div class="divider"></div>
+
+              <button class="btn btn--primary btn--block" type="button" data-action="wizardFinish">
+                ✅ Finalizar agendamento
+              </button>
+
+              <p class="finePrint">
+                Ao finalizar, o agendamento será salvo no seu navegador (LocalStorage).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <section class="result" id="wizResult" hidden aria-label="Agendamento salvo">
+          <div class="result__card">
+            <div class="result__badge">✅ Agendamento salvo</div>
+            <h3 class="result__title">Resumo do agendamento</h3>
+            <div class="result__grid" id="wizSummary"></div>
+
+            <div class="result__actions">
+              <button class="btn btn--ghost" type="button" data-action="wizardNew">Novo agendamento</button>
+              <button class="btn btn--primary" type="button" data-go="#agendamentos">Ver agendamentos</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- CADASTRAR CLIENTE -->
+    <section class="screen" id="screen-cadastrar" data-screen="cadastrar" aria-labelledby="cadTitle">
+      <div class="container">
+        <div class="screenHeader">
+          <div>
+            <h2 id="cadTitle" class="screenHeader__title">Cadastrar cliente na filial</h2>
+            <p class="screenHeader__subtitle">Preencha os dados e salve no LocalStorage.</p>
+          </div>
+        </div>
+
+        <form class="form" id="formClient">
+          <div class="grid grid--2">
+            <div class="field">
+              <label class="field__label" for="clientName">Nome *</label>
+              <input class="field__control" id="clientName" type="text" placeholder="Ex.: Lucas Almeida" required />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="clientPhone">Telefone *</label>
+              <input class="field__control" id="clientPhone" type="tel" placeholder="Ex.: (61) 99999-9999" required />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="clientEmail">Email</label>
+              <input class="field__control" id="clientEmail" type="email" placeholder="Ex.: lucas@email.com" />
+              <small class="field__help">Opcional, mas recomendado. Validamos formato.</small>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="clientBranch">Filial *</label>
+              <select class="field__control" id="clientBranch" required>
+                <option value="">Selecione...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form__actions">
+            <button class="btn btn--primary" type="submit">Salvar cliente</button>
+            <button class="btn btn--ghost" type="button" data-action="clearClientForm">Limpar</button>
+          </div>
+
+          <div class="note note--small">
+            Dica: se você veio do wizard, ao salvar você volta automaticamente pra finalizar o agendamento.
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VER CLIENTES -->
+    <section class="screen" id="screen-clientes" data-screen="clientes" aria-labelledby="clientsTitle">
+      <div class="container">
+        <div class="screenHeader">
+          <div>
+            <h2 id="clientsTitle" class="screenHeader__title">Clientes cadastrados na filial</h2>
+            <p class="screenHeader__subtitle">Selecione a filial para listar os clientes.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="field field--inline">
+            <label class="field__label" for="clientsBranch">Filial</label>
+            <select class="field__control" id="clientsBranch">
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+
+          <div class="toolbar__actions">
+            <button class="btn btn--ghost" type="button" data-action="exportClients">Exportar (JSON)</button>
+          </div>
+        </div>
+
+        <div class="tableWrap" id="clientsTableWrap" hidden>
+          <table class="table" aria-label="Tabela de clientes">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>Email</th>
+                <th class="table__actionsCol">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="clientsTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="emptyState" id="clientsEmpty">
+          <p class="emptyState__title">Nenhum cliente encontrado</p>
+          <p class="emptyState__text">Cadastre um cliente para aparecer aqui.</p>
+          <button class="btn btn--primary btn--block" type="button" data-go="#cadastrar">Cadastrar cliente</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VER AGENDAMENTOS -->
+    <section class="screen" id="screen-agendamentos" data-screen="agendamentos" aria-labelledby="appsTitle">
+      <div class="container">
+        <div class="screenHeader">
+          <div>
+            <h2 id="appsTitle" class="screenHeader__title">Agendamentos</h2>
+            <p class="screenHeader__subtitle">Filtre por filial e acompanhe tudo em um só lugar.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="field field--inline">
+            <label class="field__label" for="appsBranch">Filial</label>
+            <select class="field__control" id="appsBranch">
+              <option value="">Todas</option>
+            </select>
+          </div>
+
+          <div class="toolbar__actions">
+            <button class="btn btn--ghost" type="button" data-action="exportAppointments">Exportar (JSON)</button>
+          </div>
+        </div>
+
+        <div id="appsList" class="cards"></div>
+
+        <div class="emptyState" id="appsEmpty" hidden>
+          <p class="emptyState__title">Nenhum agendamento encontrado</p>
+          <p class="emptyState__text">Crie um agendamento para começar.</p>
+          <button class="btn btn--primary btn--block" type="button" data-go="#agendar">Ir para Agendar Corte</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL (editar cliente opcional) -->
+    <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__backdrop" data-action="closeModal"></div>
+      <div class="modal__panel">
+        <div class="modal__header">
+          <h3 id="modalTitle" class="modal__title">Editar cliente</h3>
+          <button class="iconBtn" type="button" data-action="closeModal" aria-label="Fechar">✕</button>
+        </div>
+
+        <form class="form" id="formEditClient">
+          <input type="hidden" id="editClientId" />
+
+          <div class="grid grid--2">
+            <div class="field">
+              <label class="field__label" for="editName">Nome *</label>
+              <input class="field__control" id="editName" type="text" required />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="editPhone">Telefone *</label>
+              <input class="field__control" id="editPhone" type="tel" required />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="editEmail">Email</label>
+              <input class="field__control" id="editEmail" type="email" />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="editBranch">Filial *</label>
+              <select class="field__control" id="editBranch" required></select>
+            </div>
+          </div>
+
+          <div class="form__actions">
+            <button class="btn btn--primary" type="submit">Salvar alterações</button>
+            <button class="btn btn--ghost" type="button" data-action="closeModal">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year"></span> Barber Prime</span>
+      <span class="footer__sep">•</span>
+      <span>SPA estático com LocalStorage</span>
+    </div>
+  </footer>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
